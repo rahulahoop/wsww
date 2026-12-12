@@ -1,6 +1,4 @@
-import 'dotenv/config'
 import express from 'express'
-import cors from 'cors'
 import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
 import { join, dirname } from 'path'
@@ -15,7 +13,6 @@ const LETTERBOXD_BASE = 'https://letterboxd.com'
 const IS_PROD = process.env.NODE_ENV === 'production'
 
 // In dev, allow Vite dev server origin; in prod, API and static are same origin
-if (!IS_PROD) app.use(cors({ origin: 'http://localhost:5173' }))
 app.use(express.json())
 
 // Fast check — fetches page 1 only to return film/page count
