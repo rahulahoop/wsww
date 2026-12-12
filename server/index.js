@@ -96,7 +96,7 @@ app.get('/metrics', async (_req, res) => {
 const distDir = join(__dirname, '..', 'dist')
 if (IS_PROD && existsSync(distDir)) {
   app.use(express.static(distDir))
-  app.get('*', (_req, res) => res.sendFile(join(distDir, 'index.html')))
+  app.get('/{*splat}', (_req, res) => res.sendFile(join(distDir, 'index.html')))
 }
 
 app.listen(PORT, () => {
